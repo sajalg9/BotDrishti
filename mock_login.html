@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Login</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #202124;
+            color: white;
+            display: flex;
+            justify-content: center;
+            padding-top: 100px;
+        }
+
+        .box {
+            background: #303134;
+            padding: 40px;
+            width: 400px;
+            border-radius: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Sign in</h2>
+
+    <input
+        id="email"
+        type="email"
+        placeholder="Email or phone"
+    >
+
+    <input
+        id="password"
+        type="password"
+        placeholder="Password"
+    >
+
+    <button id="loginButton" onclick="login()">
+        Next
+    </button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+async function loadAccounts() {
+
+    const response = await fetch("valid_accounts.csv");
+
+    const text = await response.text();
+
+    const lines = text.trim().split("\n");
+
+    const accounts = {};
+
+    for (let i = 1; i < lines.length; i++) {
+
+       const [email, password] =
+    lines[i].split(",");
+
+accounts[email.trim()] = password.trim();
+    }
+
+    return accounts;
+}
+
+
+async function login() {
+
+    const email =
+        document.getElementById("email").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    const result =
+        document.getElementById("result");
+
+    const validAccounts =
+        await loadAccounts();
+
+
+    if (
+        validAccounts[email] !== undefined &&
+        validAccounts[email] === password
+    ) {
+
+        result.innerText =
+            "LOGIN SUCCESSFUL";
+
+        result.style.color =
+            "lightgreen";
+
+    } else {
+
+        result.innerText =
+            "INVALID CREDENTIALS";
+
+        result.style.color =
+            "red";
+    }
+}
+
+</script>
+</body>
+</html>

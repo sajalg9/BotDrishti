@@ -1,0 +1,6 @@
+email,expected_password,filled_password,status,response_time_seconds
+alice@test.local,password123,password123,LOGIN SUCCESSFUL,0.848
+bob@test.local,correct456,test456,INVALID CREDENTIALS,0.96
+charlie@test.local,hello789,hello789,LOGIN SUCCESSFUL,0.809
+david@test.local,correct123,demo1234,INVALID CREDENTIALS,0.817
+eve@test.local,sample5678,sample5678,LOGIN SUCCESSFUL,0.766

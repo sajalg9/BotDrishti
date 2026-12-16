@@ -1,0 +1,6 @@
+email,expected_password
+alice@test.local,password123
+bob@test.local,correct456
+charlie@test.local,hello789
+david@test.local,correct123
+eve@test.local,sample5678
